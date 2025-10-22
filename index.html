@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Log in</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-image: url("black.jpg");
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center center;
+      margin: 0;
+      padding: 50px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .form-container {
+      background-color: rgba(202, 187, 187, 0.95);
+      padding: 30px 40px;
+      border-radius: 10px;
+      width: 500px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      color: ,lab(53.47% 1.33 -0.15);
+      margin-bottom: 40px;
+      display: none;
+    }
+
+    .form-container.active,
+    #internal-page.active {
+      display: block;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    p {
+      text-align: center;
+      color: hwb(335 44% 19%);
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+      color: hwb(342 33% 42%);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="tel"],
+    input[type="date"],
+    input[type="file"],
+    input[type="number"],
+    input[type="color"],
+    input[type="time"],
+    input[type="range"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid hsl(339, 35%, 34%);
+      border-radius: 5px;
+      box-sizing: border-box;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    .form-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .form-row > div {
+      width: 48%;
+    }
+
+    .slider-container {
+      display: flex;
+      align-items: center;
+      margin-top: 5px;
+    }
+
+    .checkbox-group,
+    .radio-group {
+      margin-top: 10px;
+    }
+
+    .checkbox-group label,
+    .radio-group label {
+      margin-right: 10px;
+      font-weight: normal;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+
+    button {
+      padding: 10px 25px;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .reset-btn {
+      background-color: #ccc;
+      color: #333;
+    }
+
+    .submit-btn {
+      background-color: hsl(332, 29%, 64%);
+      color: white;
+    }
+
+    .note {
+      font-size: 0.9em;
+      color: #666;
+    }
+
+    .toggle-link {
+      text-align: center;
+      margin-top: 15px;
+      color: hwb(322 44% 35%);
+      cursor: pointer;
+      font-size: 0.95em;
+    }
+
+    #internal-page {
+      background-color: rgba(255, 255, 255, 0.95);
+      padding: 30px 40px;
+      border-radius: 10px;
+      width: 600px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+      color: #a34264;
+      display: none;
+    }
+
+    #internal-page h2 {
+      text-align: center;
+      color: hsl(325, 66%, 65%);
+    }
+
+    #logout-btn {
+      display: block;
+      margin: 30px auto 0;
+      padding: 10px 20px;
+      background-color: hsl(5, 24%, 27%);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Login Form -->
+  <form id="login-form" class="form-container active">
+    <h1>Login</h1>
+    <p>Welcome back! Please log in.</p>
+
+    <label for="login-email">Email:</label>
+    <input type="email" id="login-email" name="login-email" placeholder="Adelantar@gmail.com" required />
+
+    <label for="login-password">Password:</label>
+    <input type="password" id="login-password" name="login-password" placeholder="********" required />
+
+    <div class="buttons">
+      <button type="reset" class="reset-btn">Clear</button>
+      <button type="submit" class="submit-btn">Log In</button>
+    </div>
+
+    <div class="toggle-link" onclick="showSignup()">Don't have an account? Sign up</div>
+  </form>
+
+  <!-- Sign-Up Form -->
+  <form id="signup-form" class="form-container">
+    <h1>Sign Up</h1>
+    <p>Please fill out all required fields marked with an asterisk (*)</p>
+
+    <label for="fullname">Full Name: *</label>
+    <input type="text" id="fullname" name="fullname" placeholder="Name" required />
+
+    <label for="email">Email: *</label>
+    <input type="email" id="email" name="email" placeholder="van@.com" required />
+
+    <label for="password">Password: *</label>
+    <input type="password" id="password" name="password" required />
+    <small class="note">Must be at least 8 characters long</small>
+
+    <div class="form-row">
+      <div>
+        <label for="age">Age:</label>
+        <input type="number" id="age" name="age" placeholder="18+" />
+      </div>
+      <div>
+        <label for="birthdate">Birth Date:</label>
+        <input type="date" id="birthdate" name="birthdate" />
+      </div>
+    </div>
+
+    <label for="phone">Phone:</label>
+    <input type="tel" id="phone" name="phone" placeholder="+63987654321" 
+    <label for="preferred-time">Preferred Time:</label>
+    <input type="time" id="preferred-time" name="preferred-time" />
+
+    <label for="satisfaction">Satisfaction Level:</label>
+    <div class="slider-container">
+      <input type="range" id="satisfaction" name="satisfaction" min="1" max="10" />
+    </div>
+    <small class="note">Slide to rate your experience (1-10)</small>
+
+    <label for="favorite-color">Favorite Color:</label>
+    <input type="color" id="favorite-color" name="favorite-color" value="#ff5eaa" />
+
+    <label for="resume">Upload Resume:</label>
+    <input type="file" id="resume" name="resume" accept=".pdf, .doc, .docx" />
+    <small class="note">Accepted formats: PDF, DOC, DOCX</small>
+
+    <label for="bio">Bio:</label>
+    <textarea id="bio" name="bio" rows="4" placeholder="Tell us about yourself..."></textarea>
+
+    <div class="form-row">
+      <div>
+        <label for="country">Country:</label>
+        <select id="country" name="country">
+          <option value="">Select Country</option>
+          <option value="usa">USA</option>
+          <option value="canada">Canada</option>
+          <option value="philipines">phillipines</option>
+        </select>
+      </div>
+      <div>
+        <label for="province">Province</label>
+        <input type="text" id="province" name="province" placeholder="Province or City" />
+      </div>
+    </div>
+
+    <label>Preferences:</label>
+    <div class="checkbox-group">
+      <label><input type="checkbox" name="prefs" value="newsletter" /> Newsletter</label>
+      <label><input type="checkbox" name="prefs" value="updates" /> Updates</label>
+      <label><input type="checkbox" name="prefs" value="notifications" /> Notifications</label>
+    </div>
+
+    <label>Contact Method:</label>
+    <div class="radio-group">
+      <label><input type="radio" name="contact" value="email" checked /> Email</label>
+      <label><input type="radio" name="contact" value="phone" /> Phone</label>
+      <label><input type="radio" name="contact" value="sms" /> SMS</label>
+      <label><input type="radio" name="contact" value="mail" /> Postal Mail</label>
+    </div>
+
+    <div class="buttons">
+      <button type="reset" class="reset-btn">Reset</button>
+      <button type="submit" class="submit-btn">Sign Up</button>
+    </div>
+
+    <div class="toggle-link" onclick="showLogin()">Already have an account? Log in</div>
+  </form>
+
+  <!-- Internal Page -->
+  <div id="internal-page">
+    <h2>🎉 Welcome to the Internal Page!</h2>
+    <p>You have successfully logged in or signed up. You can now access all features.</p>
+    <button id="logout-btn" onclick="logout()">Logout</button>
+  </div>
+
+  <script>
+    const loginForm = document.getElementById("login-form");
+    const signupForm = document.getElementById("signup-form");
+    const internalPage = document.getElementById("internal-page");
+
+    function showSignup() {
+      loginForm.classList.remove("active");
+      signupForm.classList.add("active");
+    }
+
+    function showLogin() {
+      signupForm.classList.remove("active");
+      loginForm.classList.add("active");
+    }
+
+    function logout() {
+      internalPage.classList.remove("active");
+      loginForm.classList.add("active");
+    }
+
+    loginForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      loginForm.classList.remove("active");
+      internalPage.classList.add("active");
+    });
+
+    signupForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      signupForm.classList.remove("active");
+      internalPage.classList.add("active");
+    });
+  </script>
+</body>
+</html>
